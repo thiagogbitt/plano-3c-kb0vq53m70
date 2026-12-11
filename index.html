@@ -80,6 +80,13 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
 .xl{margin-top:18px;background:var(--card);border:1px dashed var(--mut);border-radius:14px;padding:16px}
 .rule{margin-top:14px;background:var(--c2b);border-left:6px solid var(--c2);border-radius:12px;padding:12px 14px}
 .rule b{display:block;font:700 19px "Barlow Condensed",sans-serif;color:var(--c2)}
+.fromcalc{background:var(--dark);color:#f3efe2;border-radius:14px;padding:16px;margin-bottom:18px}
+.fromcalc b{font:800 24px/1.1 "Barlow Condensed",sans-serif;display:block;margin-bottom:4px}
+.fromcalc p{font-size:15px;color:#d8d3c2;margin-bottom:10px}
+.fromcalc .chip{background:#f3efe2;margin:0 6px 6px 0}
+.shared{background:var(--c0b);border:1px solid var(--c0);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:15px}
+.tl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.tl a{color:var(--ink);font-weight:600}
 .foot{margin-top:40px;font-size:13px;color:var(--mut)}
 [hidden]{display:none!important}
 @media (max-width:760px){.three,.cols{grid-template-columns:minmax(0,1fr)}.ar2{grid-template-columns:minmax(0,1fr) 40px}.ar2 .rs{grid-column:1/2}}
@@ -104,6 +111,7 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
 </section>
 
 <section id="list" class="noprint">
+<div class="fromcalc" id="fromcalc" hidden></div>
 <h2>Escolha um problema</h2>
 <input class="search" id="q" type="search" placeholder="Buscar: caixa, cliente, fornecedor, atraso..." aria-label="Buscar problema" autocomplete="off">
 <div class="tools" id="areas" role="group" aria-label="Filtrar por área"></div>
@@ -128,7 +136,7 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
 
 <section id="editor" hidden></section>
 
-<p class="foot noprint">Plano 3C · Desafio Empresário de Elite · Sargento Bittencourt</p>
+<div class="foot noprint"><p>Ferramentas do Desafio Empresário de Elite · Sargento Bittencourt</p><div class="tl"><a href="https://thiagogbitt.github.io/">Todas as ferramentas</a><a href="https://thiagogbitt.github.io/calculadora-elite/">Calculadora do custo oculto</a><a href="https://thiagogbitt.github.io/filtro-decisorio/">Filtro decisório</a></div></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -175,10 +183,26 @@ const showMine=m=>{$("top").hidden=true;$("list").hidden=true;$("sec3c").hidden=
  <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)">Meu plano 3C</p><h2>${esc(m.p||"Sem nome")}</h2>
  ${cols(m.x,"Nenhuma decisão do dono definida.")}
  ${m.s.trim()?`<div class="rule"><b>Quando sobe para o dono</b>${esc(m.s)}</div>`:`<div class="rule"><b>Quando sobe para o dono</b>Ainda não definido. Toque em Editar e escreva a regra, com número.</div>`}
- <div class="row noprint"><button class="btn" type="button" id="ed">Editar</button><button class="btn ghost" type="button" id="cpy">Copiar para a equipe</button><button class="btn ghost" type="button" id="xm">Baixar em Excel</button><button class="btn ghost" type="button" id="pr">Imprimir</button></div></div>`;
- $("bk").onclick=home;$("pr").onclick=()=>print();$("ed").onclick=()=>edit(m);$("cpy").onclick=()=>copy(m);
+ <div class="row noprint"><button class="btn" type="button" id="ed">Editar</button><button class="btn ghost" type="button" id="lnk">Link para a equipe</button><button class="btn ghost" type="button" id="cpy">Copiar texto</button><button class="btn ghost" type="button" id="xm">Baixar em Excel</button><button class="btn ghost" type="button" id="pr">Imprimir</button></div></div>`;
+ $("bk").onclick=home;$("pr").onclick=()=>print();$("ed").onclick=()=>edit(m);$("cpy").onclick=()=>copy(m);$("lnk").onclick=()=>shareLink(m);
  $("xm").onclick=()=>toX([m],"Plano-3C-"+slug(m.p)+".xlsx");
  scrollTo(0,0)};
+const enc=m=>{const j=JSON.stringify({p:m.p,x:m.x.filter(a=>a[1].trim()),s:m.s});return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const dec=t=>{try{const j=decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/"))));const m=JSON.parse(j);if(!m||typeof m.p!=="string"||!Array.isArray(m.x))return null;
+ return {id:Date.now(),p:m.p.slice(0,80),s:String(m.s||"").slice(0,300),x:m.x.filter(a=>Array.isArray(a)&&[0,1,2].includes(a[0])).slice(0,60).map(a=>[a[0],String(a[1]||"").slice(0,160),String(a[2]||"").slice(0,40)])}}catch(e){return null}};
+const shareLink=async m=>{const u=location.origin+location.pathname+"#p="+enc(m),t=`Plano 3C: ${m.p}\nAbra para ver quem resolve o quê: ${u}`;
+ if(navigator.share){try{await navigator.share({title:"Plano 3C: "+m.p,text:t});return}catch(e){if(e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(t);toast("Link copiado. Cole no WhatsApp da equipe.")}catch(e){prompt("Copie o link:",u)}};
+const showShared=m=>{showMine(m);const v=$("view");[...v.querySelectorAll("p")].forEach(e=>{if(e.textContent==="Meu plano 3C")e.textContent="Plano 3C da equipe"});$("bk").textContent="← Ver todos os problemas";
+ v.querySelector(".detail").insertAdjacentHTML("afterbegin",`<div class="shared noprint">Este plano foi enviado para você. Para guardar uma cópia neste aparelho, toque em <b>Salvar no meu aparelho</b>.</div>`);
+ const row=v.querySelector(".row");row.innerHTML=`<button class="btn" type="button" id="svs">Salvar no meu aparelho</button><button class="btn ghost" type="button" id="pr2">Imprimir</button>`;
+ $("pr2").onclick=()=>print();$("svs").onclick=()=>{const k=mine.findIndex(x=>norm(x.p)===norm(m.p));if(k<0)mine.unshift(m);else{m.id=mine[k].id;mine[k]=m}store();history.replaceState(null,"",location.pathname);toast("Plano salvo neste aparelho.");showMine(m)}};
+const SUG={int:["Dependência do dono para aprovar tudo","Cliente pede desconto","Compra emergencial"],
+ op:["Cliente insatisfeito","Atraso na entrega","Falta de funcionário"],
+ err:["Erro operacional","Erro financeiro","Atraso na entrega"],
+ adi:["Funcionário atrasado","Fornecedor falhando (prazo/qualidade)","Cliente inadimplente recorrente"],
+ imp:["Compra fora do preço médio","Cliente pede desconto","Caixa apertado"]};
+const LK={int:"interrupções",op:"problemas que não são seus",err:"erros e retrabalho",adi:"decisões paradas",imp:"decisões desfeitas"};
 const slug=s=>norm(s||"meu-plano").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"meu-plano";
 const loadX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";s.onload=()=>window.XLSX?ok(window.XLSX):no();s.onerror=no;document.head.appendChild(s)});
 const HEAD=["Problema","Fase","O que fazer","Quem faz","Quando sobe para o dono"];
@@ -255,6 +279,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
 });
 document.addEventListener("input",e=>{const t=e.target;if(t.id==="q")return drawList();if(!editing)return;
  if(t.dataset.f)editing[t.dataset.f]=t.value;else if(t.dataset.j!==undefined)editing.x[+t.dataset.j][+t.dataset.k]=t.value});
+(()=>{const lk=new URLSearchParams(location.search).get("v");if(SUG[lk]){const f=$("fromcalc");f.hidden=false;
+ f.innerHTML=`<b>Seu maior vazamento na calculadora: ${LK[lk]}</b><p>Comece por estes problemas. Abra, veja quem resolve cada parte e monte o seu.</p>${SUG[lk].map(n=>{const i=DATA.findIndex(p=>p.p===n);return i<0?"":`<button class="chip" type="button" data-i="${i}">${esc(n)}</button>`}).join("")}`}})();
+(()=>{const h=location.hash.match(/^#p=([\w-]+)$/);if(h){const m=dec(h[1]);if(m&&m.x.length)setTimeout(()=>showShared(m),0);else toast("Este link de plano está incompleto.")}})();
 $("xfile").addEventListener("change",e=>{const f=e.target.files[0];if(f)fromX(f)});
 drawAreas();drawList();drawMine();
 </script>
