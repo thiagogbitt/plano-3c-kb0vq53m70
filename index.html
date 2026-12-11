@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano 3C</title>
+<meta name="description" content="Plano 3C do Desafio Empresário de Elite: quem resolve cada problema da sua empresa, em Conduta, Contingência e Comando.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1ece0;--card:#fbf8f1;--ink:#1b1f17;--mut:#5d5f52;--line:#ddd5c3;--dark:#151a12;--gold:#b8902f;
+--c0:#2f7d4a;--c0b:#e3f1e6;--c1:#b9821a;--c1b:#f8ecd2;--c2:#b3352b;--c2b:#f7e0dc}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 80px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,7vw,54px);font-weight:800}
+h2{font-size:30px;font-weight:800;margin-bottom:6px}
+h3{font-size:23px;font-weight:700}
+p{margin:0}
+.lead{color:var(--mut);margin-top:8px;max-width:680px}
+section{margin-top:28px}
+.stat{margin-top:18px;background:var(--dark);color:#f3efe2;border-radius:16px;padding:20px}
+.stat b{font:800 56px/1 "Barlow Condensed",sans-serif;color:#7ddc8f}
+.stat .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 8px}
+.stat .bar i{display:block}
+.stat small{color:#b9b49f;font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.ph{border-radius:14px;padding:16px;border:2px solid}
+.ph .t{font:800 26px/1 "Barlow Condensed",sans-serif}
+.ph .q{font-weight:700;margin:6px 0 4px}
+.ph p{font-size:15px;color:#33352c}
+.p0{background:var(--c0b);border-color:var(--c0)}.p0 .t{color:var(--c0)}
+.p1{background:var(--c1b);border-color:var(--c1)}.p1 .t{color:var(--c1)}
+.p2{background:var(--c2b);border-color:var(--c2)}.p2 .t{color:var(--c2)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font:600 15px Barlow,sans-serif;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.search{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:17px Barlow,sans-serif;padding:0 14px;color:var(--ink)}
+.search:focus,.in:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.prob{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:6px}
+.prob:hover{border-color:var(--gold)}
+.prob .ar{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.prob .nm{font:700 21px/1.1 "Barlow Condensed",sans-serif}
+.dots{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mut)}
+.dots i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.empty{color:var(--mut);padding:10px 0}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.back{border:0;background:none;font:600 16px Barlow,sans-serif;color:var(--mut);cursor:pointer;padding:0;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.col{border-radius:14px;padding:14px;border-top:6px solid}
+.col.p0{border-color:var(--c0)}.col.p1{border-color:var(--c1)}.col.p2{border-color:var(--c2)}
+.col h3{margin-bottom:2px}
+.col .sub{font-size:14px;color:var(--mut);margin-bottom:8px}
+.col ol{margin:0;padding-left:20px}
+.col li{margin:8px 0;font-size:15px}
+.who{display:inline-block;margin-top:3px;font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--mut)}
+.who.d{background:var(--c2);color:#fff;border-color:var(--c2)}
+.none{font-size:14px;color:var(--mut);font-style:italic}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:0;padding:0 20px;font:700 17px Barlow,sans-serif;cursor:pointer;background:var(--dark);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:40px;font-size:15px;padding:0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mine{display:grid;gap:10px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.plan b{font:700 20px "Barlow Condensed",sans-serif}
+label{font-weight:600;display:block;margin:14px 0 6px}
+.in{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;font:16px Barlow,sans-serif;padding:0 12px;color:var(--ink)}
+textarea.in{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
+.ed{border-radius:14px;padding:14px;margin-top:12px;border-left:6px solid}
+.ed.p0{border-color:var(--c0)}.ed.p1{border-color:var(--c1)}.ed.p2{border-color:var(--c2)}
+.ar2{display:grid;grid-template-columns:minmax(0,1fr) 170px 40px;gap:8px;margin-top:8px}
+.x{border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-size:20px;color:var(--mut)}
+.add{margin-top:10px;border:1px dashed var(--mut);background:transparent;border-radius:10px;padding:8px 14px;font:600 15px Barlow,sans-serif;cursor:pointer;color:var(--ink)}
+.hint{font-size:14px;color:var(--mut);margin-top:4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.xl{margin-top:18px;background:var(--card);border:1px dashed var(--mut);border-radius:14px;padding:16px}
+.rule{margin-top:14px;background:var(--c2b);border-left:6px solid var(--c2);border-radius:12px;padding:12px 14px}
+.rule b{display:block;font:700 19px "Barlow Condensed",sans-serif;color:var(--c2)}
+.foot{margin-top:40px;font-size:13px;color:var(--mut)}
+[hidden]{display:none!important}
+@media (max-width:760px){.three,.cols{grid-template-columns:minmax(0,1fr)}.ar2{grid-template-columns:minmax(0,1fr) 40px}.ar2 .rs{grid-column:1/2}}
+@media print{body{background:#fff}.wrap{padding:0}.noprint{display:none!important}.detail{border:0;padding:0}.cols{grid-template-columns:repeat(3,1fr)}.col{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="noprint" id="top">
+<h1>Plano 3C: quem resolve cada problema da sua empresa</h1>
+<p class="lead">Escolha um problema e veja quem age na hora, quem faz o plano B e o que só você decide. Depois monte o plano da sua empresa e mande para a equipe.</p>
+<div class="stat" id="stat"></div>
+</header>
+
+<section class="noprint" id="sec3c">
+<h2>O 3C em 1 minuto</h2>
+<div class="three">
+ <div class="ph p0"><div class="t">1 · Conduta</div><p class="q">O que fazer na hora?</p><p>Quem encontra o problema age, registra e avisa. Não espera ninguém mandar.</p></div>
+ <div class="ph p1"><div class="t">2 · Contingência</div><p class="q">Qual é o plano B?</p><p>O líder reorganiza para a operação não parar e o cliente não sentir.</p></div>
+ <div class="ph p2"><div class="t">3 · Comando</div><p class="q">O que só o dono decide?</p><p>Regra, contrato, pessoa e dinheiro fora do padrão. Só isso chega até você.</p></div>
+</div>
+</section>
+
+<section id="list" class="noprint">
+<h2>Escolha um problema</h2>
+<input class="search" id="q" type="search" placeholder="Buscar: caixa, cliente, fornecedor, atraso..." aria-label="Buscar problema" autocomplete="off">
+<div class="tools" id="areas" role="group" aria-label="Filtrar por área"></div>
+<div class="grid" id="probs"></div>
+<p class="empty" id="none" hidden>Nenhum problema com essa busca. Monte o seu em "Meu plano", logo abaixo.</p>
+</section>
+
+<section id="view" hidden></section>
+
+<section id="minesec" class="noprint">
+<h2>Meu plano</h2>
+<p class="lead">Os planos que você montar ficam salvos só neste aparelho. Copie e mande no grupo da equipe.</p>
+<div class="mine" id="mine"></div>
+<div class="row"><button class="btn" type="button" id="new">+ Montar um plano do zero</button></div>
+<div class="xl">
+ <h3>Prefere preencher no Excel?</h3>
+ <p class="hint" style="margin:4px 0 10px">Baixe a planilha, preencha com a equipe e importe aqui: o plano aparece pronto, nas 3 cores.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="xdown">Baixar planilha em Excel</button><button class="btn ghost" type="button" id="xup">Importar planilha preenchida</button></div>
+ <input type="file" id="xfile" accept=".xlsx,.xls,.csv" hidden>
+</div>
+</section>
+
+<section id="editor" hidden></section>
+
+<p class="foot noprint">Plano 3C · Desafio Empresário de Elite · Sargento Bittencourt</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const DATA=[{"p":"Acidente no transporte","a":"Logística","x":[[0,"Garante segurança das pessoas e isola a área","Operador"],[0,"Registra o acontecimento","Operador"],[0,"Comunica o líder imediato","Operador"],[0,"Avaliar a carga (intacta / dano parcial / carga perdida)","Operador"],[1,"Acionar transporte alternativo ou redirecionar carga","Líder"],[1,"Ajustar cronograma de entrega / produção","Líder"],[1,"Acionar seguro e transportadora","Líder"],[1,"Definir solução com cliente (nova data, reposição, abatimento)","Líder"],[2,"Revisar parceiro logístico / contrato / rota","Dono"]]},{"p":"Acidente no trabalho","a":"Operação","x":[[0,"Interromper atividade e garantir segurança do local","Colaborador / Líder imediato"],[0,"Prestar primeiros socorros / acionar emergência","Colaborador / Líder imediato"],[0,"Isolar área e eliminar risco imediato","Colaborador / Líder imediato"],[0,"Registrar ocorrência (data, hora, local, testemunhas)","Colaborador / Líder imediato"],[0,"Acionar medicina do trabalho / jurídico / seguradora","Líder / RH"],[0,"Comunicar direção e áreas envolvidas","Colaborador / Líder imediato"],[1,"Reorganizar equipe para manter operação segura","Líder / RH"],[1,"Ajustar turno, função ou ritmo de produção","Líder / RH"],[1,"Avaliar afastamento e substituição temporária","Líder / RH"],[1,"Revisar procedimento de segurança","Líder / RH"],[1,"Definir investimento em treinamento / EPI / estrutura","Líder / RH"],[2,"Redefinir política, contrato ou processo","Dono"]]},{"p":"Atraso na entrega","a":"Logística","x":[[0,"Identificar imediatamente a causa do atraso (rota, clima / produção, carregamento)","Operador / Líder"],[1,"Calcular tempo de atraso e impacto no cliente (se necessário acionar transporte alternativo)","Líder"],[1,"Definir solução com nova data e hora de entrega","Líder"],[1,"Reprogramar produção / separação / expedição","Líder"],[1,"Informar comercial sobre o atraso, informando causas, e nova data de entrega","Líder"],[1,"Informar o cliente com comunicação padrão (prazo, causa e próxima ação)","Comercial"],[1,"Informar a operação de logística posicionamento do cliente confirmando nova data de entrega","Comercial"],[1,"Avaliar recorrência do problema e programar treinamento","Líder"],[2,"Redefinir processo, estoque ou política de entrega","Dono"]]},{"p":"Erro operacional","a":"Operação","x":[[0,"Identificar o erro e classificar (pontual/recorrente/sistêmico/crítico)","Operação"],[0,"Conter o impacto: se possível, parar somente o ponto do processo afetado para não prejudicar a produção","Operação"],[0,"Separar produto/material afetado e identificar como “NÃO CONFORME” para posterior encaminhamento do líder","Operação"],[0,"Corrigir a execução conforme necessidade (manutenção da máquina, matéria prima, processo, etc...)","Operação"],[0,"Registrar ocorrência: o que ocorreu, onde ocorreu, horário, lote","Operação"],[0,"Registrar causa percebida pelo operador (ex.: distração, dúvida, ferramenta, falta de insumo)","Operação"],[0,"Comunicar o líder se: houve retrabalho relevante, atraso, desperdício, reclamação ou risco","Operação"],[1,"Revisar com o operador o “ponto crítico” do processo (passo exato onde falhou)","Líder"],[1,"Demonstrar o correto e pedir execução assistida (operador faz e líder valida)","Líder"],[1,"Quando recorrente (2 vezes ou mais): aplicar treinamento rápido no posto e revisar procedimento operacional","Líder"],[1,"Registrar treinamento rápido: data, colaborador, erro, orientação dada, evidência (se houver)","Líder"],[1,"Se persistir: observar por amostragem (ex.: 5 primeiras execuções do turno)","Líder"],[2,"Quando sistêmico: mapear processo (passo a passo) e identificar causa raiz","Dono"]]},{"p":"Funcionário atrasado","a":"RH","x":[[0,"Informar imediatamente o Lider imediato","Colaborador"],[0,"Registrar o atraso (horário, frequência, impacto)","Líder imediato"],[0,"Verificar se é atraso pontual ou recorrente","Líder imediato"],[0,"Comunicar impacto do atraso na equipe e na operação","Líder imediato"],[1,"Ajustar escala, redistribuir tarefas no dia","Líder imediato"],[1,"Conversa de alinhamento (expectativa clara e horário)","Líder imediato"],[1,"Aplicar advertência verbal ou escrita (se recorrente)","Líder imediato"],[1,"Avaliar adequação da função / horário","Líder imediato"],[2,"Decidir manutenção ou desligamento","Dono"],[2,"Ajustar política de ponto e disciplina","Dono"]]},{"p":"Falta de funcionário","a":"RH","x":[[0,"Confirmar ausência e avaliar impacto imediato na operação","Líder"],[0,"Realocar colaborador polivalente mantendo padrão e segurança","Líder"],[0,"Redistribuir tarefas e priorizar atividades críticas","Líder"],[0,"Registrar ausência no ponto/sistema e ação adotada","Líder / RH"],[1,"Acionar apoio interno ou banco de horas se necessário","Líder"],[1,"Ajustar cronograma para absorver impacto no turno/dia","Líder"],[1,"Avaliar necessidade de contratação temporária","Líder"],[1,"Solicitar e acompanhar recurso temporário (realocação ou contratação temporária)","Líder"],[2,"Analisar recorrência e impacto do absenteísmo","Dono"],[2,"Reestruturar equipe ou ajustar o número de pessoas se necessário","Dono"]]},{"p":"Cliente insatisfeito","a":"Comercial","x":[[0,"Receber reclamação e ouvir o cliente sem confronto","Comercial"],[0,"Registrar reclamação (cliente, motivo, data, pedido/nota)","Comercial"],[0,"Aplicar atendimento padrão: empatia, desculpa e compromisso de retorno","Comercial"],[1,"Classificar gravidade (leve, média, crítica) e impacto (prazo, custo, imagem)","Líder / Comercial"],[1,"Analisar causa raiz (processo, operação, logística, comercial)","Líder / Comercial"],[1,"Definir plano de correção operacional e prazo de resposta ao cliente","Líder / Comercial"],[1,"Avaliar ajuste comercial dentro da política (prazo, condição, reposição)","Líder / Comercial"],[1,"Executar ajuste aprovado e confirmar satisfação do cliente","Líder / Comercial"],[2,"Avaliar histórico, margem e relevância estratégica do cliente","Dono"],[2,"Decidir manter relacionamento ou encerrar cliente","Dono"]]},{"p":"Falta de material / insumo","a":"Compras","x":[[0,"Verificar estoque físico, sistema e pedidos pendentes","Compras / Operação"],[0,"Registrar necessidade, urgência e impacto na operação","Compras"],[1,"Acionar alternativa: remanejamento, substituição ou fornecedor emergencial","Compras"],[2,"Aprovar exceção de custo/prazo e executar compra emergencial","Dono"],[2,"Revisar política de estoque, ponto de reposição ou fornecedor","Compras"]]},{"p":"Compra emergencial","a":"Compras","x":[[0,"Identificar item crítico e impacto imediato na operação","Compras"],[0,"Verificar padrão aprovado (fornecedor, especificação, limite de valor)","Compras"],[0,"Executar compra dentro do padrão aprovado e registrar justificativa","Compras"],[2,"Quando fora do padrão: solicitar aprovação de exceção","Líder"],[2,"Analisar recorrência e ajustar processo/estoque para evitar nova emergência","Dono"]]},{"p":"Compra recorrente fora do prazo","a":"Compras","x":[[0,"Identificar itens com atraso recorrente e impacto na operação","Compras"],[0,"Analisar histórico de consumo, lead time real e falha de planejamento","Compras"],[1,"Ajustar pedido, quantidade e frequência de compra","Líder"],[1,"Revisar fornecedor, prazo acordado ou política de reposição","Líder"],[2,"Reestruturar processo de compras ou política de estoque","Dono"]]},{"p":"Compra fora do preço médio","a":"Compras","x":[[0,"Identificar item e desvio em relação ao preço médio histórico","Compras"],[0,"Analisar causa do desvio (mercado, volume, urgência, fornecedor)","Compras"],[1,"Negociar prazo, volume ou fornecedor alternativo","Líder"],[1,"Aprovar exceção de preço ou condição fora do padrão","Líder"],[2,"Revisar política de compras, contratos ou base de fornecedores","Dono"]]},{"p":"Dependência do dono para aprovar tudo","a":"Compras","x":[[0,"Mapear tipos de compra e valores recorrentes","Compras"],[1,"Definir limites de aprovação por valor e categoria","Líder"],[1,"Procedimentar alçadas de aprovação (quem aprova o quê)","Líder"],[1,"Comunicar e treinar equipe sobre novo procedimento","Líder"],[2,"Avaliar resultados e ajustar governança se necessário","Dono"]]},{"p":"Fornecedor falhando (prazo/qualidade)","a":"Compras","x":[[0,"Registrar falha ocorrida e impacto na operação","Compras"],[0,"Comunicar fornecedor e solicitar correção imediata","Compras"],[1,"Acionar fornecedor alternativo conforme padrão aprovado","Líder"],[1,"Revisar fornecedor, prazos acordados ou condição comercial","Líder"],[2,"Reavaliar homologação ou substituir fornecedor","Dono"]]},{"p":"Cliente pede desconto","a":"Comercial","x":[[0,"Verificar política de preços e margem mínima","Comercial"],[0,"Entender o motivo do pedido (preço, prazo, concorrência, volume)","Comercial"],[0,"Registrar solicitação e condições no sistema","Comercial"],[1,"Oferecer alternativa sem reduzir preço (prazo, volume, mix, condição)","Líder"],[1,"Ajustar proposta trocando valor por contrapartida (volume, pagamento à vista, recorrência)","Líder"],[1,"Aprovar desconto dentro do limite definido com o dono","Líder"],[2,"Negociar desconto excepcional acima do limite","Dono"],[2,"Revisar política de preços se o pedido for recorrente","Dono"],[2,"Decidir reposicionamento de produto ou cliente","Dono"]]},{"p":"Atraso no pagamento (cliente)","a":"Comercial","x":[[0,"Aplicar cobrança padrão conforme regra e prazo vigente","Financeiro"],[1,"Avaliar histórico do cliente e negociar solução estruturada","Financeiro"],[1,"Formalizar acordo: parcelamento, garantia ou novo prazo","Financeiro"],[2,"Suspender entregas e bloquear crédito conforme política","Líder"],[2,"Decidir encerramento da relação comercial ou ação jurídica","Dono"]]},{"p":"Erro financeiro","a":"Financeiro","x":[[0,"Identificar erro, corrigir lançamento e registrar motivo","Financeiro"],[1,"Revisar rotina envolvida e aplicar dupla checagem","Financeiro"],[1,"Analisar causa raiz (processo, sistema ou acesso)","Líder"],[1,"Ajustar sistema, permissões ou fluxo financeiro","Líder"],[2,"Trocar sistema ou reestruturar área financeira","Dono"]]},{"p":"Contas a pagar vencendo","a":"Financeiro","x":[[0,"Conferir vencimentos do período e valores em aberto","Financeiro"],[0,"Priorizar pagamentos críticos (impostos, salários, insumos essenciais)","Financeiro"],[1,"Reprogramar pagamentos não críticos conforme fluxo de caixa","Financeiro"],[1,"Negociar prazo ou condição com fornecedor, se necessário","Líder"],[2,"Rever planejamento financeiro e capital de giro","Dono"]]},{"p":"Contas a receber atrasadas","a":"Financeiro","x":[[0,"Identificar títulos vencidos e valores em aberto","Financeiro"],[0,"Acionar cobrança padrão conforme regra e prazo","Financeiro"],[1,"Registrar contato e retorno previsto do cliente","Financeiro"],[1,"Escalonar negociação ou bloqueio conforme política","Líder"],[2,"Revisar política de crédito e inadimplência","Dono"]]},{"p":"Mistura de contas pessoais e empresa","a":"Financeiro","x":[[0,"Identificar movimentações pessoais na conta da empresa","Financeiro"],[0,"Registrar retiradas corretamente (pró-labore, adiantamento ou reembolso)","Financeiro"],[1,"Separar contas bancárias e meios de pagamento","Financeiro"],[1,"Definir regra clara para retiradas e uso de recursos","Líder"],[2,"Formalizar política financeira e reforçar governança","Dono"]]},{"p":"Caixa apertado","a":"Financeiro","x":[[0,"Analisar saldo disponível e projeção de curto prazo","Financeiro"],[1,"Repriorizar pagamentos essenciais (salários, impostos, operação)","Líder"],[1,"Negociar prazos com fornecedores e obrigações não críticas","Líder"],[1,"Aplicar medidas de contenção de despesas temporárias","Líder"],[2,"Rever modelo financeiro, capital de giro ou financiamento","Dono"]]},{"p":"Cliente inadimplente recorrente","a":"Financeiro","x":[[0,"Analisar histórico de atrasos e impacto no caixa","Financeiro"],[1,"Ajustar condição de venda e regra de cobrança","Financeiro"],[1,"Reduzir limite de crédito ou exigir garantia","Líder"],[1,"Suspender vendas a prazo ou bloquear crédito","Líder"],[2,"Decidir manutenção ou encerramento do cliente","Dono"]]},{"p":"Caixa negativo","a":"Financeiro","x":[[0,"Conferir saldo real (banco + caixa)","Financeiro"],[0,"Mapear contas a pagar e a receber dos próximos 30 dias","Financeiro"],[0,"Suspender pagamentos não essenciais","Financeiro"],[0,"Comunicar liderança sobre risco imediato","Financeiro"],[1,"Repriorizar pagamentos (salário, impostos, fornecedores críticos)","Líder"],[1,"Negociar prazos com fornecedores","Líder"],[1,"Intensificar cobrança de clientes","Líder"],[1,"Ajustar condições de venda (entrada, à vista, prazo menor)","Líder"]]},{"p":"Equipamento quebrado","a":"Administrativo","x":[[0,"Identificar falha e acionar manutenção ou suporte técnico","Administrativo"],[1,"Avaliar impacto na operação e necessidade de solução imediata","Líder"],[1,"Aplicar plano B: aluguel temporário ou equipamento reserva","Líder"],[1,"Planejar substituição com orçamento, prazo e aprovação","Líder"],[2,"Decidir investimento estrutural ou upgrade definitivo","Dono"]]}];
+const PH=["Conduta","Contingência","Comando"],PS=["Na hora: quem encontra age","Plano B: o líder reorganiza","Só o dono decide"];
+const KEY="plano3c-v1";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let mine=[];try{mine=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}};
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),3200)};
+let area="Todas",editing=null;
+
+(()=>{const all=DATA.flatMap(p=>p.x),n=all.length,c=[0,1,2].map(f=>all.filter(x=>x[0]===f).length),d=all.filter(x=>x[2]==="Dono").length,pc=Math.round((n-d)/n*100);
+ $("stat").innerHTML=`<b>${pc}%</b><p style="font-size:19px;font-weight:600;margin-top:4px">do que acontece na empresa não precisa chegar até o dono.</p>
+ <div class="bar" aria-hidden="true">${c.map((v,f)=>`<i style="width:${v/n*100}%;background:var(--c${f})"></i>`).join("")}</div>
+ <small>Nos ${DATA.length} problemas deste plano há ${n} ações: ${c[0]} de Conduta, ${c[1]} de Contingência e ${c[2]} de Comando. Só ${d} são do dono.</small>`})();
+
+const AREAS=["Todas",...[...new Set(DATA.map(p=>p.a))]];
+const drawAreas=()=>{$("areas").innerHTML=AREAS.map(a=>`<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${a===area}">${esc(a)}</button>`).join("")};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const drawList=()=>{const q=norm($("q").value.trim());
+ const L=DATA.map((p,i)=>({p,i})).filter(({p})=>(area==="Todas"||p.a===area)&&(!q||norm(p.p+" "+p.a+" "+p.x.map(x=>x[1]).join(" ")).includes(q)));
+ $("probs").innerHTML=L.map(({p,i})=>{const c=[0,1,2].map(f=>p.x.filter(x=>x[0]===f).length);
+  return `<button class="prob" type="button" data-i="${i}"><span class="ar">${esc(p.a)}</span><span class="nm">${esc(p.p)}</span><span class="dots">${c.map((v,f)=>`<i style="background:var(--c${f})"></i>${v}`).join("&nbsp;&nbsp;")}</span></button>`}).join("");
+ $("none").hidden=L.length>0};
+
+const cols=(x,empty3)=>`<div class="cols">${[0,1,2].map(f=>{const it=x.filter(a=>a[0]===f);
+ return `<div class="col p${f}"><h3>${f+1} · ${PH[f]}</h3><p class="sub">${PS[f]}</p>${it.length?`<ol>${it.map(a=>`<li>${esc(a[1])}${a[2]?`<br><span class="who${a[2]==="Dono"?" d":""}">${esc(a[2])}</span>`:""}</li>`).join("")}</ol>`:`<p class="none">${f===2&&empty3?empty3:"Nenhuma ação nesta fase."}</p>`}</div>`}).join("")}</div>`;
+
+const show=i=>{const p=DATA[i];$("top").hidden=true;$("list").hidden=true;$("sec3c").hidden=true;$("minesec").hidden=true;$("editor").hidden=true;
+ const v=$("view");v.hidden=false;
+ v.innerHTML=`<div class="detail"><button class="back noprint" type="button" id="bk">← Todos os problemas</button>
+ <p class="ar" style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)">${esc(p.a)}</p><h2>${esc(p.p)}</h2>
+ ${cols(p.x,"O modelo não traz decisão do dono para este problema. Defina a sua em \"Montar o meu\".")}
+ <div class="row noprint"><button class="btn" type="button" id="use">Montar o meu a partir deste</button><button class="btn ghost" type="button" id="xm">Baixar em Excel</button><button class="btn ghost" type="button" id="pr">Imprimir</button></div></div>`;
+ const cp=()=>({id:Date.now(),p:p.p,x:p.x.map(a=>[a[0],a[1],a[2]]),s:""});
+ $("bk").onclick=home;$("pr").onclick=()=>print();
+ $("use").onclick=()=>edit(cp());$("xm").onclick=()=>toX([cp()],"Plano-3C-"+slug(p.p)+".xlsx");
+ scrollTo(0,0)};
+const showMine=m=>{$("top").hidden=true;$("list").hidden=true;$("sec3c").hidden=true;$("minesec").hidden=true;$("editor").hidden=true;
+ const v=$("view");v.hidden=false;
+ v.innerHTML=`<div class="detail"><button class="back noprint" type="button" id="bk">← Meus planos</button>
+ <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)">Meu plano 3C</p><h2>${esc(m.p||"Sem nome")}</h2>
+ ${cols(m.x,"Nenhuma decisão do dono definida.")}
+ ${m.s.trim()?`<div class="rule"><b>Quando sobe para o dono</b>${esc(m.s)}</div>`:`<div class="rule"><b>Quando sobe para o dono</b>Ainda não definido. Toque em Editar e escreva a regra, com número.</div>`}
+ <div class="row noprint"><button class="btn" type="button" id="ed">Editar</button><button class="btn ghost" type="button" id="cpy">Copiar para a equipe</button><button class="btn ghost" type="button" id="xm">Baixar em Excel</button><button class="btn ghost" type="button" id="pr">Imprimir</button></div></div>`;
+ $("bk").onclick=home;$("pr").onclick=()=>print();$("ed").onclick=()=>edit(m);$("cpy").onclick=()=>copy(m);
+ $("xm").onclick=()=>toX([m],"Plano-3C-"+slug(m.p)+".xlsx");
+ scrollTo(0,0)};
+const slug=s=>norm(s||"meu-plano").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"meu-plano";
+const loadX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";s.onload=()=>window.XLSX?ok(window.XLSX):no();s.onerror=no;document.head.appendChild(s)});
+const HEAD=["Problema","Fase","O que fazer","Quem faz","Quando sobe para o dono"];
+const toX=async(plans,name)=>{let X;try{X=await loadX()}catch(e){return toast("Sem internet para gerar a planilha. Tente de novo.")}
+ const rows=[HEAD];
+ plans.forEach(m=>[...m.x].filter(a=>a[1].trim()).sort((a,b)=>a[0]-b[0]).forEach((a,j)=>rows.push([m.p,PH[a[0]],a[1],a[2],j===0?m.s:""])));
+ if(rows.length===1)for(let k=0;k<8;k++)rows.push(["","","","",""]);
+ const ws=X.utils.aoa_to_sheet(rows);ws["!cols"]=[{wch:32},{wch:14},{wch:64},{wch:20},{wch:44}];
+ const how=X.utils.aoa_to_sheet([["Como preencher o Plano 3C"],[""],
+  ["1. Cada linha é uma ação. Escreva o nome do problema na primeira linha dele (pode repetir nas outras)."],
+  ["2. Na coluna Fase escreva Conduta, Contingência ou Comando (ou 1, 2, 3)."],
+  ["   Conduta: o que fazer na hora. Quem encontra o problema age, registra e avisa."],
+  ["   Contingência: o plano B. O líder reorganiza para a operação não parar."],
+  ["   Comando: o que só o dono decide. Regra, contrato, pessoa e dinheiro fora do padrão."],
+  ["3. Quem faz: o cargo ou o nome da pessoa."],
+  ["4. Quando sobe para o dono: escreva uma vez por problema, com número (ex.: acima de R$ 500, 2 vezes no mês)."],
+  ["5. Salve e toque em \"Importar planilha preenchida\" no link do Plano 3C. O plano aparece pronto, nas 3 cores."]]);
+ how["!cols"]=[{wch:110}];
+ const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,"Meu plano 3C");X.utils.book_append_sheet(wb,how,"Como preencher");
+ X.writeFile(wb,name);toast("Planilha baixada.")};
+const phase=s=>{s=norm(String(s)).trim();if(/^(1|cond)/.test(s))return 0;if(/^(2|cont)/.test(s))return 1;if(/^(3|com)/.test(s))return 2;return -1};
+const fromX=async f=>{let X;try{X=await loadX()}catch(e){return toast("Sem internet para ler a planilha. Tente de novo.")}
+ let R;try{const wb=X.read(await f.arrayBuffer());const sh=wb.Sheets["Meu plano 3C"]||wb.Sheets[wb.SheetNames[0]];R=X.utils.sheet_to_json(sh,{header:1,defval:"",raw:false})}catch(e){return toast("Não consegui abrir esse arquivo.")}
+ const h=R.findIndex(r=>r.some(c=>norm(String(c)).trim()==="problema"));
+ if(h<0)return toast("Não achei a coluna Problema. Use a planilha baixada aqui.");
+ const H=R[h].map(c=>norm(String(c)).trim()),ix=k=>H.findIndex(c=>c.startsWith(k));
+ const cP=ix("problema"),cF=ix("fase"),cA=ix("o que"),cQ=ix("quem"),cS=ix("quando");
+ if(cF<0||cA<0)return toast("Faltam as colunas Fase e O que fazer.");
+ const map=new Map();let bad=0,last="";
+ for(const r of R.slice(h+1)){const a=String(r[cA]||"").trim(),s=cS>=0?String(r[cS]||"").trim():"";
+  const p=String(r[cP]||"").trim()||last;if(!p||(!a&&!s))continue;last=p;
+  if(!map.has(p))map.set(p,{id:Date.now()+map.size,p,x:[],s:""});const m=map.get(p);
+  if(s&&!m.s)m.s=s;
+  if(a){const ph=phase(r[cF]);if(ph<0){bad++;continue}m.x.push([ph,a,cQ>=0?String(r[cQ]||"").trim():""])}}
+ const L=[...map.values()].filter(m=>m.x.length);
+ if(!L.length)return toast(bad?"Nenhuma linha com fase válida. Use Conduta, Contingência ou Comando.":"A planilha está vazia.");
+ L.forEach(m=>{const k=mine.findIndex(x=>norm(x.p)===norm(m.p));if(k<0)mine.unshift(m);else{m.id=mine[k].id;mine[k]=m}});store();
+ toast(`${L.length} plano${L.length>1?"s":""} importado${L.length>1?"s":""}.`+(bad?` ${bad} linha${bad>1?"s":""} sem fase ficou de fora.`:""));
+ if(L.length===1)showMine(L[0]);else home()};
+const home=()=>{editing=null;$("view").hidden=true;$("editor").hidden=true;$("top").hidden=false;$("list").hidden=false;$("sec3c").hidden=false;$("minesec").hidden=false;drawMine();scrollTo(0,0)};
+
+const txt=m=>[`PLANO 3C: ${m.p}`,...[0,1,2].flatMap(f=>{const it=m.x.filter(a=>a[0]===f&&a[1].trim());return it.length?["",`${f+1}. ${PH[f].toUpperCase()} (${PS[f].toLowerCase()})`,...it.map(a=>`- ${a[1].trim()}${a[2].trim()?` (${a[2].trim()})`:""}`)]:[]}),...(m.s.trim()?["",`QUANDO SOBE PARA O DONO: ${m.s.trim()}`]:[])].join("\n");
+const copy=async m=>{const t=txt(m);try{await navigator.clipboard.writeText(t);toast("Plano copiado. Cole no WhatsApp da equipe.")}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Plano copiado.")}catch(_){toast("Não consegui copiar.")}a.remove()}};
+
+const drawMine=()=>{$("mine").innerHTML=mine.length?mine.map((m,k)=>`<div class="plan"><div><b>${esc(m.p||"Sem nome")}</b><div class="dots">${[0,1,2].map(f=>`<i style="background:var(--c${f})"></i>${m.x.filter(a=>a[0]===f).length}`).join("&nbsp;&nbsp;")}</div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" data-e="${k}">Abrir</button><button class="btn sm ghost" type="button" data-c="${k}">Copiar</button></div></div>`).join(""):`<p class="empty">Você ainda não montou nenhum plano. Escolha um problema acima e toque em "Montar o meu a partir deste".</p>`};
+
+const edit=m=>{editing=JSON.parse(JSON.stringify(m));$("top").hidden=true;$("list").hidden=true;$("sec3c").hidden=true;$("minesec").hidden=true;$("view").hidden=true;$("editor").hidden=false;drawEd();scrollTo(0,0)};
+const drawEd=()=>{const m=editing;$("editor").innerHTML=`<div class="detail"><button class="back" type="button" id="bk2">← Voltar sem salvar</button>
+ <h2>Montar o meu plano</h2><p class="lead">Troque pelo jeito da sua empresa: ações que vocês fazem e o nome de quem faz. Apague o que não serve.</p>
+ <label for="pn">Problema</label><input class="in" id="pn" data-f="p" value="${esc(m.p)}" placeholder="Ex.: Cliente reclamando do prazo" maxlength="80">
+ ${[0,1,2].map(f=>`<div class="ed p${f}"><h3>${f+1} · ${PH[f]}</h3><p class="hint">${PS[f]}</p>
+  ${m.x.map((a,j)=>a[0]===f?`<div class="ar2"><input class="in" data-j="${j}" data-k="1" value="${esc(a[1])}" placeholder="O que fazer" aria-label="Ação" maxlength="160"><input class="in rs" data-j="${j}" data-k="2" value="${esc(a[2])}" placeholder="Quem faz" aria-label="Quem faz" maxlength="40"><button class="x" type="button" data-del="${j}" aria-label="Apagar ação">×</button></div>`:"").join("")}
+  <button class="add" type="button" data-add="${f}">+ Ação de ${PH[f]}</button></div>`).join("")}
+ <label for="ps">Quando sobe para o dono?</label>
+ <textarea class="in" id="ps" data-f="s" placeholder="Ex.: Se passar de R$ 500, se acontecer 2 vezes no mês ou se envolver demissão." maxlength="300">${esc(m.s)}</textarea>
+ <p class="hint">É a regra que faz a equipe parar de levar tudo até você. Escreva com número.</p>
+ <div class="row"><button class="btn" type="button" id="sv">Salvar plano</button><button class="btn ghost" type="button" id="cp">Copiar para a equipe</button>${mine.some(x=>x.id===m.id)?`<button class="btn ghost" type="button" id="rm">Excluir este plano</button>`:""}</div></div>`};
+
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.a!==undefined){area=t.dataset.a;drawAreas();drawList()}
+ else if(t.dataset.i!==undefined)show(+t.dataset.i);
+ else if(t.dataset.e!==undefined)showMine(mine[+t.dataset.e]);
+ else if(t.dataset.c!==undefined)copy(mine[+t.dataset.c]);
+ else if(t.dataset.add!==undefined){editing.x.push([+t.dataset.add,"",""]);drawEd();const ins=$("editor").querySelectorAll('input[data-k="1"]');ins[ins.length-1]&&[...ins].filter(i=>editing.x[+i.dataset.j][0]===+t.dataset.add).pop().focus()}
+ else if(t.dataset.del!==undefined){editing.x.splice(+t.dataset.del,1);drawEd()}
+ else if(t.id==="bk2")home();
+ else if(t.id==="new")edit({id:Date.now(),p:"",x:[[0,"",""],[1,"",""],[2,"","Dono"]],s:""});
+ else if(t.id==="sv"){editing.x=editing.x.filter(a=>a[1].trim());const k=mine.findIndex(x=>x.id===editing.id);if(k<0)mine.unshift(editing);else mine[k]=editing;store();toast("Plano salvo neste aparelho.");const sv=editing;editing=null;showMine(sv)}
+ else if(t.id==="cp")copy(editing);
+ else if(t.id==="xdown")toX(mine,mine.length?"Meus-planos-3C.xlsx":"Plano-3C-para-preencher.xlsx");
+ else if(t.id==="xup"){$("xfile").value="";$("xfile").click()}
+ else if(t.id==="rm"){if(confirm("Excluir este plano? Não dá para desfazer.")){mine=mine.filter(x=>x.id!==editing.id);store();home()}}
+});
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="q")return drawList();if(!editing)return;
+ if(t.dataset.f)editing[t.dataset.f]=t.value;else if(t.dataset.j!==undefined)editing.x[+t.dataset.j][+t.dataset.k]=t.value});
+$("xfile").addEventListener("change",e=>{const f=e.target.files[0];if(f)fromX(f)});
+drawAreas();drawList();drawMine();
+</script>
+</body>
+</html>
